@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Training Needs Assessment Tool</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>TRAINING NEEDS ASSESSMENT TOOL</h1>
+      <h2>Bachelor in Elementary Education Extension Program</h2>
+      <h3>Quirino State University Cabarroguis</h3>
+
+      <form id="assessmentForm">
+        <section>
+          <h4>I. General Information</h4>
+          <p>Please fill out the following:</p>
+          <div class="grid">
+            <label>
+              Name (Optional)
+              <input type="text" name="generalInformation.name" placeholder="Your name" />
+            </label>
+            <label>
+              Age
+              <input type="number" name="generalInformation.age" min="0" max="120" />
+            </label>
+            <fieldset class="full">
+              <legend>Gender</legend>
+              <label><input type="radio" name="generalInformation.gender" value="Male" /> Male</label>
+              <label><input type="radio" name="generalInformation.gender" value="Female" /> Female</label>
+              <label><input type="radio" name="generalInformation.gender" value="Prefer not to say" checked /> Prefer not to say</label>
+            </fieldset>
+            <fieldset class="full">
+              <legend>Current Role</legend>
+              <label><input type="radio" name="generalInformation.currentRole" value="Public School Teacher" /> Public School Teacher</label>
+              <label><input type="radio" name="generalInformation.currentRole" value="Pre-Service Teacher" /> Pre-Service Teacher</label>
+              <label><input type="radio" name="generalInformation.currentRole" value="Parent" /> Parent</label>
+              <label><input type="radio" name="generalInformation.currentRole" value="Community Leader" /> Community Leader</label>
+              <label><input type="radio" name="generalInformation.currentRole" value="Other" /> Other</label>
+              <label class="inline">
+                Other (specify)
+                <input type="text" name="generalInformation.otherRole" />
+              </label>
+            </fieldset>
+            <label class="full">
+              School/Barangay Affiliation
+              <input type="text" name="generalInformation.affiliation" />
+            </label>
+            <label>
+              Years of Experience in Education (if applicable)
+              <input type="number" name="generalInformation.yearsExperience" min="0" max="80" />
+            </label>
+          </div>
+        </section>
+
+        <section>
+          <h4>II. Detailed Competency Areas</h4>
+          <p>Kindly rate your level of need for training in each sub-area using the scale below:</p>
+          <p class="scale">Rating Scale: 1 – No Need | 2 – Low Need | 3 – Moderate Need | 4 – High Need | 5 – Urgent Need</p>
+          <div id="competencyContainer"></div>
+        </section>
+
+        <section>
+          <h4>III. Training Method</h4>
+          <div class="grid">
+            <fieldset class="full">
+              <legend>What training format do you prefer?</legend>
+              <label><input type="checkbox" name="trainingMethod.preferredFormats" value="Face-to-face workshops" /> Face-to-face workshops</label>
+              <label><input type="checkbox" name="trainingMethod.preferredFormats" value="Online training (webinars, modules)" /> Online training (webinars, modules)</label>
+              <label><input type="checkbox" name="trainingMethod.preferredFormats" value="Blended (combination of both)" /> Blended (combination of both)</label>
+              <label class="inline">
+                <input type="checkbox" id="otherFormatCheck" /> Others:
+                <input type="text" id="otherFormatInput" name="trainingMethod.otherFormat" placeholder="Specify other format" disabled />
+              </label>
+            </fieldset>
+            <label class="full">
+              Do you have suggestions for other training topics not listed above?
+              <textarea name="trainingMethod.additionalTopics" rows="4" placeholder="Your suggestions..."></textarea>
+            </label>
+          </div>
+        </section>
+
+        <div class="actions">
+          <button type="submit">Submit</button>
+          <a id="downloadCsv" class="btn" href="#">Download CSV</a>
+          <span id="status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+    </main>
+
+    <script src="schema.js"></script>
+    <script src="main.js"></script>
+  </body>
+  </html>
+
+
